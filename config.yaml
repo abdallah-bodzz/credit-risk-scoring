@@ -1,0 +1,28 @@
+# Project configuration
+
+paths:
+  data_raw: "data/raw/Anonymize_Loan_Default_data.csv"
+  data_processed: "data/processed/"
+  artifacts: "artifacts/"
+  reports: "reports/"
+  figures: "reports/figures/"
+
+model:
+  name: "LogisticRegression"
+  threshold: 0.285
+  calibration: "none"  # options: none, platt, isotonic
+
+cost:
+  fn: 3883.94   # default loss (avg_loan * LGD)
+  fp: 300.00    # application processing cost
+  lgd: 0.35
+  avg_loan: 11096.97
+
+business:
+  portfolio_size: 10000
+  ci_percentile: 95
+  bootstrap_iterations: 1000
+
+sensitivity:
+  lgd_range: [0.20, 0.60]
+  fp_cost_range: [100, 600]
